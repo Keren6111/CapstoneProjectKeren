@@ -82,8 +82,6 @@ const boutiqueProducts = [
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
   const [search, setSearch] = useState("");
   const [selectedCategories, setSelectedCategories] = useState([]);
 
@@ -349,9 +347,7 @@ function App() {
                 <p className="message">Preparing the collection... ♡</p>
               )}
 
-              {error && <p className="message error">{error}</p>}
-
-              {!loading && !error && (
+              {!loading && (
                 <ProductList
                   products={filteredProducts}
                   getCategoryName={getCategoryName}
